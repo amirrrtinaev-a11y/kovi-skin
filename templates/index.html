@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOVI | Skin Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #fdfdfc; --dark: #121212; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--dark); -webkit-font-smoothing: antialiased; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; }
+        .input-group { position: relative; border-bottom: 0.5px solid #d1d1d1; transition: border-color 0.6s ease; margin-bottom: 60px; }
+        .input-group:focus-within { border-color: #121212; }
+        .input-field { width: 100%; padding: 24px 0 12px; background: transparent; outline: none; font-size: 16px; border: none; font-weight: 300; }
+        .input-label { position: absolute; top: 0; left: 0; font-size: 9px; text-transform: uppercase; letter-spacing: 0.2em; color: #a1a1a1; }
+        .btn-luxury { background: var(--dark); color: #fff; padding: 24px 0; width: 100%; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; transition: all 0.5s; }
+        .fade-up { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+    <nav class="fixed top-0 w-full z-50 py-10 px-8 flex justify-between items-center mix-blend-difference text-white">
+        <div class="text-xl tracking-[0.5em] font-light">KOVI</div>
+    </nav>
+
+    <header class="h-[70vh] flex flex-col justify-center items-center text-center px-6">
+        <h1 class="text-5xl md:text-7xl fade-up">Precision is Luxury.</h1>
+        <p class="mt-8 text-gray-400 font-light tracking-wide fade-up">ИНДИВИДУАЛЬНЫЙ МЕНЕДЖМЕНТ ВАШЕЙ КОЖИ</p>
+        <button onclick="document.getElementById('survey').scrollIntoView({behavior:'smooth'})" class="mt-12 btn-luxury px-16 w-auto fade-up">Начать диагностику</button>
+    </header>
+
+    <section id="survey" class="py-20 px-6 max-w-xl mx-auto">
+        <div id="form-container">
+            <h2 class="text-4xl mb-24 text-center">Diagnostic Profile</h2>
+
+            <form id="skin-form">
+                <!-- БЛОК 1 -->
+                <h3 class="text-xs uppercase tracking-[0.3em] text-gray-300 mb-10">01. Личные данные</h3>
+                <div class="input-group">
+                    <label class="input-label">ФИО</label>
+                    <input type="text" id="name" placeholder="Имя Фамилия" class="input-field" required>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Контакт (TG/Phone)</label>
+                    <input type="text" id="phone" placeholder="@username или номер" class="input-field" required>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Способ связи</label>
+                    <select id="contactMethod" class="input-field">
+                        <option value="Телеграм">Телеграм (переписка)</option>
+                        <option value="WhatsApp">WhatsApp (переписка)</option>
+                        <option value="Звонок">Телефонный звонок</option>
+                    </select>
+                </div>
+
+                <!-- БЛОК 2 -->
+                <h3 class="text-xs uppercase tracking-[0.3em] text-gray-300 mb-10 mt-20">02. Анамнез кожи</h3>
+                <div class="input-group">
+                    <label class="input-label">Ощущения после умывания</label>
+                    <select id="skinType" class="input-field">
+                        <option value="Сухая">Сухость и стянутость</option>
+                        <option value="Нормальная">Комфорт</option>
+                        <option value="Жирная">Жирный блеск</option>
+                        <option value="Смешанная">Блеск в Т-зоне, сухость на щеках</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Главные цели и жалобы</label>
+                    <textarea id="concerns" placeholder="Что вас беспокоит?" class="input-field h-24 resize-none" required></textarea>
+                </div>
+
+                <!-- БЛОК 3 -->
+                <h3 class="text-xs uppercase tracking-[0.3em] text-gray-300 mb-10 mt-20">03. Текущий протокол и образ жизни</h3>
+                <div class="input-group">
+                    <label class="input-label">Ваш текущий уход</label>
+                    <textarea id="routine" placeholder="Перечислите бренды и средства" class="input-field h-24 resize-none"></textarea>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Образ жизни (сон, вода, стресс)</label>
+                    <textarea id="lifestyle" placeholder="Важные факторы" class="input-field h-24 resize-none"></textarea>
+                </div>
+
+                <!-- БЛОК 4 -->
+                <h3 class="text-xs uppercase tracking-[0.3em] text-gray-300 mb-10 mt-20">04. Дополнительно</h3>
+                <div class="input-group">
+                    <label class="input-label">Свободная форма</label>
+                    <textarea id="additional" placeholder="Расскажите то, о чем мы не спросили" class="input-field h-32 resize-none"></textarea>
+                </div>
+
+                <button type="submit" id="submit-btn" class="btn-luxury mt-10">Отправить эксперту KOVI</button>
+            </form>
+        </div>
+
+        <div id="success" class="hidden text-center py-40">
+            <h2 class="text-4xl italic">Спасибо.</h2>
+            <p class="text-xs uppercase tracking-widest text-gray-400 mt-6">Ваша анкета в очереди на анализ.<br>Ожидайте связи от нашего косметолога.</p>
+        </div>
+    </section>
+
+    <footer class="py-20 text-center text-[10px] text-gray-300 tracking-[0.4em] uppercase">
+        © 2025 KOVI Skin Management
+    </footer>
+
+    <script>
+        const obs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('visible')));
+        document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+        document.getElementById('skin-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            btn.innerText = 'ОБРАБОТКА...';
+            btn.disabled = true;
+
+            const payload = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                contactMethod: document.getElementById('contactMethod').value,
+                skinType: document.getElementById('skinType').value,
+                concerns: document.getElementById('concerns').value,
+                routine: document.getElementById('routine').value,
+                lifestyle: document.getElementById('lifestyle').value,
+                additional: document.getElementById('additional').value
+            };
+
+            try {
+                const res = await fetch('/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (res.ok) {
+                    document.getElementById('form-container').classList.add('hidden');
+                    document.getElementById('success').classList.remove('hidden');
+                    window.scrollTo({top: 0, behavior: 'smooth'});
+                } else { throw new Error(); }
+            } catch (err) {
+                alert('Ошибка отправки. Попробуйте еще раз.');
+                btn.innerText = 'ОТПРАВИТЬ ПОВТОРНО';
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
